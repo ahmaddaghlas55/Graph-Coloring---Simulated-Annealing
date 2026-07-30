@@ -21,6 +21,59 @@ class GraphModel {
     });
   }
 
+  // Clears the current graph and builds a random one from scratch: a handful of nodes
+  // scattered across the canvas, connected first by a random spanning tree (guarantees
+  // the graph is connected, so the coloring problem isn't trivially conflict-free),
+  // then a few extra random edges sprinkled on top for more interesting conflicts.
+  // excludeRects (optional): array of {left, right, top, bottom} — nodes won't be placed
+  // inside any of them, used so random nodes never land underneath fixed UI elements
+  // like the control panel or the instructions box.
+  generateRandomGraph(width, height, nodeCount = null, excludeRects = null) {
+    this.nodes = [];
+    this.edges = [];
+
+    const count = nodeCount || (5 + Math.floor(Math.random() * 4)); // 5..8 nodes
+    const margin = 60;
+
+    const insideExclude = (x, y) =>
+      excludeRects &&
+      excludeRects.some(r => x > r.left && x < r.right && y > r.top && y < r.bottom);
+
+    const randomPoint = () => {
+      let x, y, attempts = 0;
+      do {
+        x = margin + Math.random() * Math.max(1, width - margin * 2);
+        y = margin + Math.random() * Math.max(1, height - margin * 2);
+        attempts++;
+      } while (insideExclude(x, y) && attempts < 50);
+      return { x, y };
+    };
+
+    for (let i = 0; i < count; i++) {
+      const { x, y } = randomPoint();
+      this.addNode(x, y);
+    }
+
+    // random spanning tree
+    const order = [...Array(count).keys()];
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    for (let i = 1; i < order.length; i++) {
+      const parent = order[Math.floor(Math.random() * i)];
+      this.addEdge(parent, order[i]);
+    }
+
+    // extra random edges on top of the tree
+    const extra = Math.floor(count / 2);
+    for (let i = 0; i < extra; i++) {
+      const a = Math.floor(Math.random() * count);
+      const b = Math.floor(Math.random() * count);
+      this.addEdge(a, b);
+    }
+  }
+
   // Removes a node and any edges touching it.
   // Because edges store indexes, removing a node shifts every later index down by one,
   // so we have to fix up the remaining edges after deleting.
