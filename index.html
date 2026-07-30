@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Graph Coloring - Simulated Annealing</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <canvas id="canvas"></canvas>
+
+  <div id="panel">
+    <h4>Graph Coloring - Simulated Annealing</h4>
+    <div id="modes">
+      <button id="moveModeBtn" class="modeBtn active">Move / Add</button>
+      <button id="connectModeBtn" class="modeBtn">Connect</button>
+      <button id="paintModeBtn" class="modeBtn">Paint</button>
+    </div>
+
+    <div id="paletteRow">
+      <label for="colorCount">Colors:</label>
+      <select id="colorCount">
+        <option value="2">2</option>
+        <option value="3" selected>3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+      </select>
+      <div id="palette"></div>
+    </div>
+
+    <div id="stats">Conflicts: <span id="conflictCount">0</span></div>
+
+    <button id="randomizeBtn">Randomize Colors</button>
+
+    <hr>
+
+    <div id="saParams">
+      <strong>Simulated Annealing Parameters</strong>
+
+      <div class="paramRow">
+        <label for="initialTemp">Initial Temperature</label>
+        <input type="number" id="initialTemp" value="100" min="1" step="1">
+      </div>
+
+      <div class="paramRow">
+        <label for="coolingRate">Cooling Rate</label>
+        <input type="number" id="coolingRate" value="0.95" min="0.5" max="0.999" step="0.01">
+      </div>
+
+      <div class="paramRow">
+        <label for="maxIterations">Max Iterations</label>
+        <input type="number" id="maxIterations" value="5000" min="10" step="10">
+      </div>
+
+      <div class="paramRow">
+        <label for="speed">Speed (ms/step)</label>
+        <input type="range" id="speed" value="20" min="0" max="200" step="5">
+      </div>
+
+      <!-- Disabled for now — wired up once annealer.js exists -->
+      <div id="saButtons">
+        <button id="runBtn" disabled>Run</button>
+        <button id="pauseBtn" disabled>Pause</button>
+        <button id="resetBtn" disabled>Reset</button>
+      </div>
+    </div>
+
+    <div id="output">
+      <strong>Best Result</strong>
+      <div>Best conflicts found: <span id="bestConflicts">—</span></div>
+    </div>
+  </div>
+
+  <div id="instructions">
+    <strong>How to use</strong>
+    <ul>
+      <li><strong>Move / Add mode</strong> — left-click empty space to add a node. Left-click and drag a node to move it.</li>
+      <li><strong>Connect mode</strong> — left-click two nodes to draw an edge between them. Left-click an edge to remove it.</li>
+      <li><strong>Paint mode</strong> — pick a color below, then left-click a node to color it.</li>
+      <li><strong>Right-click</strong> a node = delete it.</li>
+    </ul>
+  </div>
+  <div id="credits">
+    Ahmad Daghlas<br>
+    Nebal Abo Dayya
+  </div>
+
+  <script src="js/model.js"></script>
+  <script src="js/view.js"></script>
+  <script src="js/controller.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
