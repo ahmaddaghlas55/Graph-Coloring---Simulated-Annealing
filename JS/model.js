@@ -149,4 +149,22 @@ class GraphModel {
     });
     return conflicts;
   }
+
+  // Counts conflicts touching ONE node only, using its color as-is right now.
+  // This is what lets the annealer compute a "delta" cheaply: call this before
+  // and after a hypothetical recolor, instead of recounting every edge in the graph
+  // (mirrors delta_h() in the graphcoloring_mcmc repo).
+  conflictsAt(nodeIndex) {
+    let conflicts = 0;
+    const myColor = this.nodes[nodeIndex].color;
+    if (myColor === null) return 0;
+
+    this.edges.forEach(edge => {
+      if (edge.from === nodeIndex || edge.to === nodeIndex) {
+        const otherIndex = edge.from === nodeIndex ? edge.to : edge.from;
+        if (this.nodes[otherIndex].color === myColor) conflicts++;
+      }
+    });
+    return conflicts;
+  }
 }
