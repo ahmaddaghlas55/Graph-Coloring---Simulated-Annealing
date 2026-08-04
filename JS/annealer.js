@@ -109,6 +109,8 @@ class SimulatedAnnealer {
   }
 
   // Runs step() on a timer paced by speedMs so the Speed slider controls playback rate.
+  //run this callback function repeatedly, 
+  // once every speedMs milliseconds, forever, until something stops it
   start(speedMs) {
     if (this.running) return;
     this.running = true;
